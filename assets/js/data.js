@@ -32,7 +32,8 @@ export function waHref(config, text) {
 }
 export function waPerfume(config, p) {
   const label = `${p.name} de ${p.brand.replace(/\s*\(.*\)/, "")}`;
-  return waHref(config, config.whatsapp.perfumeMessage.replace("{perfume}", label));
+  const url = `${config.siteUrl || ""}catalogo.html#/${p.family}/${p.id}`;
+  return waHref(config, config.whatsapp.perfumeMessage.replace("{perfume}", label).replace("{url}", url));
 }
 
 /* ---------- Imágenes ---------- */

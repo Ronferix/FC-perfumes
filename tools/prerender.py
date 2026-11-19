@@ -36,7 +36,8 @@ def wa(text):
 
 def wa_perfume(p):
     label = f"{p['name']} de {re.sub(r'\s*\(.*\)', '', p['brand'])}"
-    return wa(config["whatsapp"]["perfumeMessage"].replace("{perfume}", label))
+    url = f"{config.get('siteUrl', '')}catalogo.html#/{p['family']}/{p['id']}"
+    return wa(config["whatsapp"]["perfumeMessage"].replace("{perfume}", label).replace("{url}", url))
 
 
 def notes_line(p):

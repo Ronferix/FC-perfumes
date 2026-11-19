@@ -2,10 +2,12 @@
   "brandName": "Perfumes FC",
   "area": "Zona metropolitana de Guadalajara",
   "year": 2026,
+  "siteUrl": "https://ronferix.github.io/FC-perfumes/",
+  "_siteUrl": "Dirección pública del sitio (con / al final). Se usa en los enlaces de WhatsApp, canonical, og:image y sitemap. Cámbiala al tener dominio propio.",
   "whatsapp": {
     "phone": "",
     "_comment": "Número con lada internacional, solo dígitos (ej. 5213312345678). Vacío = modo demo: el enlace abre WhatsApp y deja elegir el contacto.",
-    "perfumeMessage": "Hola, quería información sobre el perfume {perfume}.",
+    "perfumeMessage": "Hola, me interesa el perfume {perfume}. Lo vi en su catálogo: {url}",
     "generalMessage": "Hola, quería información sobre sus perfumes.",
     "adviceMessage": "Hola, me gustaría una recomendación de perfume."
   },

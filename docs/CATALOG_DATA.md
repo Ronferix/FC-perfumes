@@ -242,4 +242,5 @@ Generados en Gemini (Nano Banana) a partir de la foto oficial de cada frasco, so
 2. ~~Fotos de los frascos de Ameerat Al Arab Blue y Checkmate Knight~~: recibidas el 18-nov-2026.
 3. Confirmar los derechos de las fotos de producto, o hacer una sesión propia.
 4. Revisar con el negocio si «Ameer Al Arab» debe mostrarse con su nombre oficial (lo actual) o como «Ameerat Al Arab negro».
-5. Dominio definitivo: completar las URL absolutas de `og:image` y `canonical`.
+5. Dominio: las URL absolutas (`og:image`, `og:url`, `canonical`, `sitemap.xml`, enlaces de WhatsApp) usan `https://ronferix.github.io/FC-perfumes/` (`siteUrl` en `data/config.json`). Con dominio propio, cambiarla ahí y en `index.html`, `catalogo.html`, `legal.html`, `robots.txt`, `sitemap.xml` y la `<base>` de `404.html`.
+6. Aviso legal y de privacidad en `legal.html`: conviene que lo revise un abogado (Ley Federal de Protección de Datos Personales) y agregar el nombre del responsable cuando el negocio lo defina.

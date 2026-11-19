@@ -16,6 +16,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 const app = $("#app");
 const views = { gallery: $("#view-gallery"), family: $("#view-family"), perfume: $("#view-perfume"), list: $("#view-list") };
+const INFO_ICON = `<svg class="i-info" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
 const LIST_THEME = { mode: "light", bg: "#f4eee4", bg2: "#e6dccc", ink: "#1d1814", muted: "#6b6158", accent: "#a9834a", titleStyle: "roman", light: "difusa", glow: "#ffffff", texture: "papel" };
 
 let D, fx;
@@ -283,6 +284,7 @@ function renderFamily(f, fromPerf) {
         <h1 class="display f-name" tabindex="-1">${esc(f.name)}</h1>
         <p class="f-desc">${esc(f.description)}</p>
         <p class="f-count">${list.length} perfume${list.length === 1 ? "" : "s"}</p>
+        <p class="f-legal">Imágenes ilustrativas · <a href="legal.html">Aviso legal</a></p>
         <div class="f-arrows">
           <button class="g-btn f-left" type="button" aria-label="Ver perfumes anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <button class="g-btn f-right" type="button" aria-label="Ver más perfumes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -400,6 +402,11 @@ function renderPerfume(f, p, fromFamily = false) {
     : p.keyNotes.length
       ? `<div class="p-key"><span>Notas principales</span>${p.keyNotes.map((n) => `<span class="note">${dot(n)}${esc(noteName(D.notes, n))}</span>`).join("")}</div>`
       : "";
+  // De dónde salen las notas: los perfumes sin ficha oficial confirmada lo dicen
+  const sure = p.verification?.status === "verified";
+  const notesNote = (p.notes || p.keyNotes.length) ? `<p class="p-legal p-legal--notes">${INFO_ICON}<span>${sure
+    ? "Notas de referencia según la ficha del fabricante y comunidades especializadas. La percepción puede variar con el lote, la concentración y tu piel."
+    : "Notas de referencia tomadas de minoristas y comunidades especializadas; aún no hay ficha oficial que las confirme. Pueden diferir de las notas reales: pregúntanos por WhatsApp."}</span></p>` : "";
 
   const facts = [
     ["Familia", [home, ...others.filter((o) => o.id !== home.id)].map((x) => `<a href="#/${x.id}">${esc(x.shortName || x.name)}</a>`).join(" · ")],
@@ -412,6 +419,7 @@ function renderPerfume(f, p, fromFamily = false) {
     <article class="p" aria-labelledby="p-name">
       <div class="p-visual">
         <div class="p-stage">${studioImg(p, { cls: "p-photo", eager: true, sizes: "(max-width: 900px) 92vw, 46vw" })}</div>
+        <p class="p-legal p-legal--img">${INFO_ICON}<span>Imagen ilustrativa: el frasco, su presentación y los ingredientes que lo acompañan pueden no representar el producto final.</span></p>
       </div>
       <div class="p-info">
         <p class="eyebrow p-brand">${esc([p.brand, p.line].filter(Boolean).join(" · "))}</p>
@@ -419,9 +427,10 @@ function renderPerfume(f, p, fromFamily = false) {
         ${p.aka?.length ? `<p class="p-aka">También lo encuentras como ${p.aka.map(esc).join(", ")}</p>` : ""}
         <p class="p-desc">${esc(p.description)}</p>
         ${pyramid}
+        ${notesNote}
         <dl class="p-facts">${facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>
-        <a class="btn p-cta" href="${waPerfume(D.config, p)}" target="_blank" rel="noopener">${WA_ICON} Preguntar por este perfume</a>
-        <p class="p-avail">Disponibilidad y presentaciones: te las confirmamos por WhatsApp.</p>
+        <a class="btn p-cta" href="${waPerfume(D.config, p)}" target="_blank" rel="noopener">${WA_ICON} Preguntar por ${esc(p.name)}</a>
+        <p class="p-avail">Se abre WhatsApp con el nombre del perfume ya escrito. Disponibilidad, presentaciones y precio te los confirmamos ahí.</p>
         ${list.length > 1 ? `<nav class="p-pager" aria-label="Otros perfumes de ${esc(f.name)}">
           <a href="#/${f.id}/${prev.id}" rel="prev"><small>Anterior</small>${esc(prev.name)}</a>
           <a href="#/${f.id}/${next.id}" rel="next"><small>Siguiente</small>${esc(next.name)}</a>
