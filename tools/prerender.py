@@ -105,6 +105,9 @@ t = idx.read_text(encoding="utf-8")
 t = inject(t, "showcase", showcase_html())
 idx.write_text(fix_wa(t), encoding="utf-8", newline="\n")
 
+leg = ROOT / "legal.html"          # aviso legal: el contacto del responsable usa el mismo WhatsApp
+leg.write_text(fix_wa(leg.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
+
 cat = ROOT / "catalogo.html"
 t = cat.read_text(encoding="utf-8")
 cat.write_text(inject(t, "noscript", noscript_html()), encoding="utf-8", newline="\n")
